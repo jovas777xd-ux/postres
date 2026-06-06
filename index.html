@@ -1,0 +1,1195 @@
+ 
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>POSTRES NEON</title>
+
+<style>
+
+/* ========= VARIABLES ========= */
+
+:root{
+--bg:#000;
+--card:#0d0d0d;
+--border:#ffffff40;
+--text:#fff;
+--muted:#d9d9d9;
+}
+
+/* ========= GENERAL ========= */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+
+font-family:Arial, Helvetica, sans-serif;
+color:white;
+overflow-x:hidden;
+
+background:
+radial-gradient(circle at top,#2d2d2d 0%,#111 35%,#000 75%);
+
+animation:bgMove 10s infinite alternate ease-in-out;
+
+min-height:100vh;
+}
+
+@keyframes bgMove{
+
+0%{
+background-position:0% 0%;
+}
+
+100%{
+background-position:100% 20%;
+}
+
+}
+
+/* ========= HEADER ========= */
+
+header{
+
+position:relative;
+overflow:hidden;
+
+text-align:center;
+
+padding:60px 20px;
+
+border-bottom:1px solid #ffffff30;
+
+background:rgba(255,255,255,.03);
+
+backdrop-filter:blur(12px);
+
+box-shadow:
+0 0 25px #ffffff20,
+0 0 80px #ffffff10 inset;
+
+animation:fadeDown 1s ease;
+
+}
+
+@keyframes fadeDown{
+
+from{
+opacity:0;
+transform:translateY(-30px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+/* LUCES */
+
+header::before{
+
+content:"";
+
+position:absolute;
+
+width:700px;
+height:700px;
+
+background:
+radial-gradient(circle,rgba(255,255,255,.12),transparent 70%);
+
+top:-350px;
+left:-200px;
+
+animation:floatLight 7s infinite ease-in-out;
+
+pointer-events:none;
+
+}
+
+header::after{
+
+content:"";
+
+position:absolute;
+
+width:600px;
+height:600px;
+
+background:
+radial-gradient(circle,rgba(255,255,255,.08),transparent 70%);
+
+right:-200px;
+bottom:-300px;
+
+animation:floatLight2 9s infinite ease-in-out;
+
+pointer-events:none;
+
+}
+
+@keyframes floatLight{
+
+0%{
+transform:translateY(0px);
+}
+
+50%{
+transform:translateY(40px);
+}
+
+100%{
+transform:translateY(0px);
+}
+
+}
+
+@keyframes floatLight2{
+
+0%{
+transform:translateX(0px);
+}
+
+50%{
+transform:translateX(-50px);
+}
+
+100%{
+transform:translateX(0px);
+}
+
+}
+
+header h1{
+
+font-size:65px;
+
+letter-spacing:5px;
+
+margin-bottom:15px;
+
+text-shadow:
+0 0 5px white,
+0 0 10px white,
+0 0 20px white,
+0 0 40px white,
+0 0 80px white;
+
+animation:titleGlow 2.5s infinite alternate;
+
+}
+
+@keyframes titleGlow{
+
+0%{
+
+text-shadow:
+0 0 10px white,
+0 0 20px white,
+0 0 40px white;
+
+}
+
+100%{
+
+text-shadow:
+0 0 20px white,
+0 0 50px white,
+0 0 100px white,
+0 0 140px white;
+
+}
+
+}
+
+header p{
+
+color:var(--muted);
+
+font-size:20px;
+
+margin-top:10px;
+
+letter-spacing:1px;
+
+}
+
+header img{
+
+width:250px;
+
+margin-top:25px;
+
+border-radius:22px;
+
+border:2px solid white;
+
+box-shadow:
+0 0 20px white,
+0 0 40px white,
+0 0 80px #ffffff90;
+
+animation:logoFloat 4s infinite ease-in-out;
+
+transition:.4s;
+
+}
+
+header img:hover{
+
+transform:scale(1.05);
+
+box-shadow:
+0 0 30px white,
+0 0 60px white,
+0 0 120px white;
+
+}
+
+@keyframes logoFloat{
+
+0%{
+transform:translateY(0px);
+}
+
+50%{
+transform:translateY(-10px);
+}
+
+100%{
+transform:translateY(0px);
+}
+
+}
+
+/* ========= BOTON ========= */
+
+.bebidas-btn{
+
+text-align:center;
+
+margin:35px;
+
+}
+
+.bebidas-btn a{
+
+display:inline-block;
+
+padding:20px 45px;
+
+font-size:24px;
+
+font-weight:bold;
+
+text-decoration:none;
+
+color:black;
+
+background:white;
+
+border-radius:18px;
+
+transition:.4s;
+
+box-shadow:
+0 0 15px white,
+0 0 35px white,
+0 0 70px white,
+0 0 120px #ffffff80;
+
+animation:pulseBtn 2s infinite;
+
+}
+
+@keyframes pulseBtn{
+
+0%{
+
+box-shadow:
+0 0 10px white,
+0 0 40px white;
+
+}
+
+50%{
+
+box-shadow:
+0 0 25px white,
+0 0 80px white,
+0 0 150px white;
+
+}
+
+100%{
+
+box-shadow:
+0 0 10px white,
+0 0 40px white;
+
+}
+
+}
+
+.bebidas-btn a:hover{
+
+background:black;
+
+color:white;
+
+transform:translateY(-5px) scale(1.06);
+
+box-shadow:
+0 0 25px white,
+0 0 90px white,
+0 0 160px white;
+
+}
+
+/* ========= MAIN ========= */
+
+main{
+
+max-width:1350px;
+
+margin:auto;
+
+padding:35px;
+
+display:grid;
+
+grid-template-columns:2fr 1fr;
+
+gap:30px;
+
+}
+
+/* ========= SEARCH ========= */
+
+.search input{
+
+width:100%;
+
+padding:18px;
+
+border-radius:16px;
+
+border:1px solid #ffffff70;
+
+background:black;
+
+color:white;
+
+font-size:17px;
+
+outline:none;
+
+transition:.4s;
+
+box-shadow:
+0 0 10px #ffffff20,
+0 0 25px #ffffff10 inset;
+
+}
+
+.search input:focus{
+
+transform:scale(1.01);
+
+box-shadow:
+0 0 20px white,
+0 0 50px white,
+0 0 90px #ffffff50;
+
+}
+
+/* ========= MENU ========= */
+
+.menu{
+
+display:grid;
+
+gap:25px;
+
+margin-top:25px;
+
+}
+
+.product{
+
+display:flex;
+
+align-items:center;
+
+gap:20px;
+
+padding:20px;
+
+border-radius:22px;
+
+background:rgba(255,255,255,.04);
+
+border:1px solid #ffffff25;
+
+backdrop-filter:blur(12px);
+
+transition:
+transform .35s ease,
+box-shadow .35s ease,
+border .35s ease;
+
+box-shadow:
+0 0 10px #ffffff20,
+0 0 35px #ffffff10;
+
+animation:fadeCard .8s ease;
+
+}
+
+@keyframes fadeCard{
+
+from{
+opacity:0;
+transform:translateY(30px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+.product:hover{
+
+transform:translateY(-8px) scale(1.02);
+
+border:1px solid white;
+
+box-shadow:
+0 0 25px white,
+0 0 70px #ffffff40,
+0 0 130px #ffffff20;
+
+}
+
+.product img{
+
+width:130px;
+height:130px;
+
+object-fit:cover;
+
+border-radius:18px;
+
+border:1px solid #ffffff50;
+
+box-shadow:
+0 0 15px #ffffff20;
+
+transition:.4s;
+
+}
+
+.product:hover img{
+
+transform:scale(1.05);
+
+box-shadow:
+0 0 25px white,
+0 0 60px #ffffff60;
+
+}
+
+.product h3{
+
+font-size:28px;
+
+margin-bottom:10px;
+
+text-shadow:
+0 0 10px white;
+
+}
+
+.product p{
+
+color:#d5d5d5;
+
+margin-bottom:12px;
+
+font-size:15px;
+
+}
+
+.price{
+
+font-size:24px;
+
+font-weight:bold;
+
+margin-bottom:12px;
+
+text-shadow:
+0 0 10px white,
+0 0 25px white;
+
+}
+
+.btn{
+
+padding:12px 22px;
+
+font-size:15px;
+
+font-weight:bold;
+
+background:black;
+
+color:white;
+
+border:1px solid white;
+
+border-radius:12px;
+
+cursor:pointer;
+
+transition:.35s;
+
+}
+
+.btn:hover{
+
+background:white;
+
+color:black;
+
+transform:scale(1.08);
+
+box-shadow:
+0 0 15px white,
+0 0 50px white,
+0 0 100px white;
+
+}
+
+/* ========= CARRITO ========= */
+
+.cart{
+
+background:rgba(255,255,255,.04);
+
+border:1px solid #ffffff30;
+
+border-radius:22px;
+
+padding:25px;
+
+height:fit-content;
+
+position:sticky;
+
+top:20px;
+
+backdrop-filter:blur(12px);
+
+box-shadow:
+0 0 20px #ffffff20,
+0 0 70px #ffffff10 inset;
+
+animation:fadeSide 1s ease;
+
+}
+
+@keyframes fadeSide{
+
+from{
+opacity:0;
+transform:translateX(40px);
+}
+
+to{
+opacity:1;
+transform:translateX(0);
+}
+
+}
+
+.cart h2{
+
+font-size:32px;
+
+margin-bottom:20px;
+
+text-shadow:
+0 0 10px white,
+0 0 30px white;
+
+}
+
+#cartItems{
+
+display:grid;
+
+gap:15px;
+
+}
+
+.cart-item{
+
+padding:12px;
+
+border-radius:12px;
+
+background:#ffffff08;
+
+border:1px solid #ffffff20;
+
+box-shadow:
+0 0 10px #ffffff10;
+
+animation:fadeItem .4s ease;
+
+}
+
+@keyframes fadeItem{
+
+from{
+opacity:0;
+transform:translateY(10px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+.total{
+
+margin-top:25px;
+
+font-size:28px;
+
+font-weight:bold;
+
+text-shadow:
+0 0 10px white,
+0 0 30px white;
+
+}
+
+.checkout{
+
+margin-top:20px;
+
+width:100%;
+
+padding:15px;
+
+font-size:18px;
+
+font-weight:bold;
+
+background:white;
+
+color:black;
+
+border:none;
+
+border-radius:15px;
+
+cursor:pointer;
+
+transition:.35s;
+
+box-shadow:
+0 0 15px white,
+0 0 50px white,
+0 0 100px #ffffff70;
+
+}
+
+.checkout:hover{
+
+background:black;
+
+color:white;
+
+border:1px solid white;
+
+transform:scale(1.04);
+
+box-shadow:
+0 0 25px white,
+0 0 80px white,
+0 0 140px white;
+
+}
+
+/* ========= RESPONSIVE ========= */
+
+@media(max-width:900px){
+
+main{
+grid-template-columns:1fr;
+}
+
+header h1{
+font-size:45px;
+}
+
+.product{
+flex-direction:column;
+text-align:center;
+}
+
+.product img{
+width:100%;
+height:220px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>POSTRES</h1>
+
+<img src="logo.JPG">
+
+<p>Aquí todo es dulzura 🍰</p>
+
+</header>
+<h3>nota:si pediras alguna bebida primero enviar tu pedido de postres y aparte el de bebidas</h3>
+<div class="bebidas-btn">
+<a href="bebidas.html">🍹 VER MENÚ DE BEBIDAS</a>
+</div>
+
+<main>
+
+<section>
+
+<div class="search">
+
+<input
+type="text"
+id="search"
+placeholder="Buscar postre..."
+>
+
+</div>
+
+<div class="menu" id="products"></div>
+
+</section>
+
+<aside class="cart">
+
+<h2>🛒 Tu Pedido</h2>
+
+<div id="cartItems">
+Carrito vacío
+</div>
+
+<div class="total">
+Total: $<span id="total">0</span>
+</div>
+
+<button
+class="checkout"
+onclick="checkout()"
+>
+Enviar Pedido
+</button>
+
+</aside>
+
+</main>
+
+<script>
+
+/* ========= MENU ========= */
+const menu=[
+
+{
+id:1,
+name:"Cheesecake",
+desc:"Pastel cremoso con fresa.",
+price:75,
+img:"cheesecake.jpeg"
+},
+
+{
+id:2,
+name:"Arroz Con Leche",
+desc:"Rico arroz preparado a base de leche.",
+price:65,
+img:"arroz.jpeg"
+},
+
+{
+id:3,
+name:"Orden mini cupcakes",
+desc:"Esponjoso pan suave y delicioso decorado.",
+price:20,
+img:"cupcakes.jpeg"
+},
+
+{
+id:4,
+name:"Ensalada Zanahoria",
+desc:"Deliciosa ensalada de crema con zanahoria.",
+price:65,
+img:"ensaladazanahoria.jpeg"
+},
+
+{
+id:5,
+name:"Flan Napolitano",
+desc:"Postre tradicional y delicioso.",
+price:50,
+img:"flan.jpeg"
+},
+
+
+{
+id:7,
+name:"Flan Vainilla",
+desc:"Cremoso estilo casero.",
+price:20,
+img:"flanvainilla.jpeg"
+},
+
+{
+id:8,
+name:"Fresas Cookies & Cream",
+desc:"Fresas preparadas con galleta.",
+price:90,
+img:"fresasgalleta.jpeg"
+},
+
+{
+id:9,
+name:"Fresas Preparadas",
+desc:"Postre fresco y dulce.",
+price:100,
+img:"fresaspreparadas.jpeg"
+},
+
+{
+id:10,
+name:"Frutos Preparados",
+desc:"Frescos frutos del bosque preparados con crema y cereales.",
+price:75,
+img:"frutospreparados.jpeg"
+},
+
+{
+id:11,
+name:"Gelatina de Cafe con Baileys",
+desc:"Rica gelatina en trozos sabor cafe y crema con baileys.",
+price:55,
+img:"gelatinabaylys.jpeg"
+},
+
+{
+id:12,
+name:"Gelatina de Frutas",
+desc:"Gelatina con trozos de frutas mixtas.",
+price:65,
+img:"gelatinafrutas.jpeg"
+},
+
+{
+id:13,
+name:"Gelatina Nube De Fresas ",
+desc:"Rica Gelatina de fresas en forma de corazzon con capa de nube.",
+price:350,
+img:"gelatinafresasnube.jpeg"
+},
+
+{
+id:14,
+name:"Gelatina Queso Con Zarzamoras",
+desc:"Deliciosa gelatina de queso con sabor de zarzamora",
+price:500,
+img:"gelatinaquesozarzamoras.jpeg"
+},
+
+{
+id:15,
+name:"Gelatina de Rompope",
+desc:"exquisita gelatina de vainilla en cuadritos con un rico sabor a rompope.",
+price:55,
+img:"gelatinarompope.jpeg"
+},
+
+{
+id:16,
+name:"Mousse de Oreo",
+desc:"Rico muss creado a base de galleta oreo",
+price:50,
+img:"mussoreo.jpeg"
+},
+
+{
+id:17,
+name:"Pastel De Ferrero",
+desc:"Clásico pastel relleno de chocolate con ferrero.",
+price:80,
+img:"pastelferrero.jpeg"
+},
+
+{
+id:18,
+name:"Orden Mini Hotcakes",
+desc:"orden de ricos minihotcakes con fruta y toppings de su agrado.",
+price:65,
+img:"minihotcakes.jpeg"
+},
+
+{
+id:19,
+name:"Pastel Tres Leches Relleno de Arroz con Leche",
+desc:"Cremoso y esponjoso pastel de tres leches con relleno de arroz con leche .",
+price:60,
+img:"Pastelarroz.jpeg"
+},
+
+{
+id:20,
+name:"Pastel Tres Leches Relleno de Fresas con crema",
+desc:"Delicioso pastel de tres leches con un rico relleno de fresas con crema",
+price:60,
+img:"pastelfresas.jpeg"
+},
+
+{
+id:18,
+name:"Tartaletas",
+desc:"ricas tartaletas hechas al momento.",
+price:50,
+img:"tartaletas2.png"
+},
+
+{
+id:19,
+name:"Tartaletas Gourmet",
+desc:"ricas tartaletas gourmet elavoradas al momento .",
+price:50,
+img:"tartasgourmet.png"
+},
+
+{
+id:20,
+name:"Yogurt Preparado",
+desc:"Delicioso yogurt preparado con frutas y cereales ",
+price:75,
+img:"yogurt.jpeg"
+}
+
+];
+
+
+
+/* ========= CARRITO ========= */
+
+let cart=[];
+
+/* ========= RENDER ========= */
+
+function renderProducts(list){
+
+const container=document.getElementById("products");
+
+container.innerHTML="";
+
+list.forEach(item=>{
+
+const div=document.createElement("div");
+
+div.className="product";
+
+div.innerHTML=`
+
+<img src="${item.img}">
+
+<div>
+
+<h3>${item.name}</h3>
+
+<p>${item.desc}</p>
+
+<div class="price">
+$${item.price}
+</div>
+
+<button
+class="btn"
+onclick="addToCart(${item.id})"
+>
+Agregar
+</button>
+
+</div>
+
+`;
+
+container.appendChild(div);
+
+});
+
+}
+
+/* ========= AGREGAR ========= */
+
+function addToCart(id){
+
+const item=cart.find(p=>p.id===id);
+
+if(item){
+
+item.qty++;
+
+}else{
+
+const product=menu.find(p=>p.id===id);
+
+cart.push({
+...product,
+qty:1
+});
+
+}
+
+renderCart();
+
+}
+
+/* ========= RENDER CARRITO ========= */
+
+function renderCart(){
+
+const container=document.getElementById("cartItems");
+
+container.innerHTML="";
+
+if(cart.length===0){
+
+container.innerHTML="Carrito vacío";
+
+document.getElementById("total").textContent=0;
+
+return;
+
+}
+
+let total=0;
+
+cart.forEach(item=>{
+
+const div=document.createElement("div");
+
+div.className="cart-item";
+
+div.innerHTML=`
+
+${item.name} x${item.qty}
+
+<br><br>
+
+<strong>
+$${item.price*item.qty}
+</strong>
+
+`;
+
+container.appendChild(div);
+
+total+=item.price*item.qty;
+
+});
+
+document.getElementById("total").textContent=total;
+
+}
+
+/* ========= CHECKOUT ========= */
+
+/* ========= CHECKOUT ========= */
+
+function checkout(){
+
+if(cart.length===0){
+
+alert("Tu carrito está vacío");
+return;
+
+}
+
+let mensaje="🍰 *Nuevo Pedido*%0A%0A";
+
+let total=0;
+
+cart.forEach(item=>{
+
+mensaje+=`• ${item.name} x${item.qty} = $${item.price*item.qty}%0A`;
+
+total+=item.price*item.qty;
+
+});
+
+mensaje+=`%0A💰 Total: $${total}`;
+
+const telefono="525535123102"; // Tu número
+
+window.open(
+`https://wa.me/${telefono}?text=${mensaje}`,
+"_blank"
+);
+
+}
+
+/* ========= BUSCADOR ========= */
+
+document
+.getElementById("search")
+.addEventListener("input",e=>{
+
+const value=e.target.value.toLowerCase();
+
+const filtered=menu.filter(item=>
+
+item.name.toLowerCase().includes(value)
+
+);
+
+renderProducts(filtered);
+
+});
+
+/* ========= INICIO ========= */
+
+renderProducts(menu);
+
+</script>
+
+</body>
+</html>
+```
